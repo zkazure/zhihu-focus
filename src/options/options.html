@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知乎专注 — 完整设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="header-left">
+        <img class="header-icon" src="../../icons/icon-48.png" alt="知乎专注">
+        <div>
+          <h1>知乎专注 (Zhihu Focus)</h1>
+          <p class="subtitle">精细控制 16 项知乎去分神规则，即时生效于所有已打开的知乎标签页</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="save-toast" id="save-toast" role="status" aria-live="polite"></span>
+        <label class="master-box">
+          <span>启用专注模式</span>
+          <input type="checkbox" id="opt-enabled">
+        </label>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>模式预设</h2>
+      <div class="preset-cards" id="opt-presets"></div>
+    </section>
+
+    <section class="panel">
+      <h2>阅读宽度与视觉排版</h2>
+      <div class="width-row">
+        <label for="opt-reading-width">单栏居中阅读最大宽度</label>
+        <div class="width-control">
+          <input type="range" id="opt-reading-width" min="640" max="1080" step="20">
+          <span class="width-value" id="opt-reading-width-value">820 px</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>分神屏蔽规则（6 大类 · 16 项）</h2>
+      <div class="categories-grid" id="opt-categories"></div>
+    </section>
+
+    <section class="panel">
+      <h2>自定义 CSS（高级）</h2>
+      <p class="panel-desc">仅在知乎专注开启时注入，可用于补充屏蔽新版知乎界面元素或微调个人排版。</p>
+      <textarea id="opt-custom-css" rows="6" spellcheck="false" placeholder="/* 例如：隐藏特定元素 */&#10;.SomeClass { display: none !important; }"></textarea>
+      <div class="row-actions">
+        <button type="button" class="btn btn-primary" id="save-css-btn">保存自定义 CSS</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>配置管理（导出 / 导入 / 重置）</h2>
+      <div class="row-actions">
+        <button type="button" class="btn btn-secondary" id="export-btn">导出 JSON 配置</button>
+        <button type="button" class="btn btn-secondary" id="import-btn">导入 JSON 配置</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+        <button type="button" class="btn btn-danger" id="reset-btn">恢复默认设置</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

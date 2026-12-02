@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知乎专注</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="popup-header">
+      <div class="brand">
+        <img class="brand-icon" src="../../icons/icon-32.png" alt="知乎专注图标">
+        <div>
+          <h1 class="brand-title">知乎专注</h1>
+          <p class="status-pill" id="status-pill" data-state="active">专注中</p>
+        </div>
+      </div>
+      <label class="switch" aria-label="总开关">
+        <input type="checkbox" id="master-toggle">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card">
+      <div class="section-head">
+        <span class="section-title">模式预设</span>
+        <span class="shortcut-hint">Alt+Shift+Z</span>
+      </div>
+      <div class="preset-grid" id="preset-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <span class="section-title">临时暂停</span>
+      </div>
+      <div class="pause-row" id="pause-row">
+        <button type="button" class="btn btn-secondary" data-pause="5">暂停 5 分钟</button>
+        <button type="button" class="btn btn-secondary" data-pause="15">暂停 15 分钟</button>
+        <button type="button" class="btn btn-primary" id="resume-btn" hidden>立即恢复</button>
+      </div>
+    </section>
+
+    <section class="card" id="tab-status-card">
+      <div class="section-head">
+        <span class="section-title">当前标签页</span>
+        <span class="route-tag" id="tab-route-tag">未打开知乎</span>
+      </div>
+      <p class="tab-summary" id="tab-summary">打开知乎页面后，可在此查看本次净化的分神元素数量。</p>
+      <button type="button" class="btn btn-outline full-width" id="reveal-toggle-btn" hidden>
+        本次临时显示首页/热榜
+      </button>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <span class="section-title">常用开关</span>
+      </div>
+      <div class="quick-rules" id="quick-rules"></div>
+    </section>
+
+    <footer class="popup-footer">
+      <button type="button" class="btn btn-outline full-width" id="open-options-btn">
+        打开完整设置与自定义样式
+      </button>
+    </footer>
+  </main>
+
+  <script src="../shared/config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

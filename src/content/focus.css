@@ -1,0 +1,408 @@
+/* 知乎专注 (Zhihu Focus) — 全站规则样式 */
+
+/* 1. 首页推荐流 (仅在首页路由且未临时显示时隐藏，保留关注页) */
+html[data-zf-enabled="true"][data-zf-route="home"][data-zf-session-reveal="false"][data-zf-hide-home-feed="true"] .Topstory-recommend,
+html[data-zf-enabled="true"][data-zf-route="home"][data-zf-session-reveal="false"][data-zf-hide-home-feed="true"] .TopstoryMain,
+html[data-zf-enabled="true"][data-zf-route="home"][data-zf-session-reveal="false"][data-zf-hide-home-feed="true"] .Topstory-feeds,
+html[data-zf-enabled="true"][data-zf-route="home"][data-zf-session-reveal="false"][data-zf-hide-home-feed="true"] [aria-controls="Topstory-recommend"] {
+  display: none !important;
+}
+
+/* 2. 热榜与热榜标签 */
+html[data-zf-enabled="true"][data-zf-session-reveal="false"][data-zf-hide-hot-list="true"] .HotList,
+html[data-zf-enabled="true"][data-zf-session-reveal="false"][data-zf-hide-hot-list="true"] [class*="HotList"],
+html[data-zf-enabled="true"][data-zf-hide-hot-list="true"] .Topstory-tabs a[href*="/hot"],
+html[data-zf-enabled="true"][data-zf-hide-hot-list="true"] .AppHeader-Tabs a[href*="/hot"],
+html[data-zf-enabled="true"][data-zf-hide-hot-list="true"] a.Tabs-link[href*="/hot"] {
+  display: none !important;
+}
+
+/* 3. 顶部导航栏冗余入口与提问按钮 */
+html[data-zf-enabled="true"][data-zf-hide-nav-distractions="true"] .AppHeader-Tabs a[href*="/pin"],
+html[data-zf-enabled="true"][data-zf-hide-nav-distractions="true"] .AppHeader-Tabs a[href*="/zvideo"],
+html[data-zf-enabled="true"][data-zf-hide-nav-distractions="true"] .AppHeader-Tabs a[href*="/explore"],
+html[data-zf-enabled="true"][data-zf-hide-nav-distractions="true"] .AppHeader-Tabs a[href*="zhida"],
+html[data-zf-enabled="true"][data-zf-hide-nav-distractions="true"] .AppHeader-Tabs a[href*="education"],
+html[data-zf-enabled="true"][data-zf-hide-nav-distractions="true"] .Topstory-tabs a[href*="/zvideo"],
+html[data-zf-enabled="true"][data-zf-hide-nav-distractions="true"] .SearchBar-askButton,
+html[data-zf-enabled="true"][data-zf-hide-nav-distractions="true"] [class*="SearchBar-askButton"] {
+  display: none !important;
+}
+
+/* 4. 搜索热搜提示与榜单 */
+html[data-zf-enabled="true"][data-zf-hide-search-hot-suggestions="true"] .SearchBar-searchHint,
+html[data-zf-enabled="true"][data-zf-hide-search-hot-suggestions="true"] .TopSearch,
+html[data-zf-enabled="true"][data-zf-hide-search-hot-suggestions="true"] [class*="HotSearch"],
+html[data-zf-enabled="true"][data-zf-hide-search-hot-suggestions="true"] [data-zf-hidden-reason="hot-search"] {
+  display: none !important;
+}
+
+/* 5. 右侧边栏与全局侧栏 */
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"] .GlobalSideBar,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"] .Topstory-sideColumn,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"] .Question-sideColumn,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"] .Post-sideColumn,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"] .SearchSideBar,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"] .Search-sideColumn,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"] .Profile-sideColumn,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"] aside[class*="SideBar"] {
+  display: none !important;
+}
+
+/* 6. 文末延伸推荐 */
+html[data-zf-enabled="true"][data-zf-hide-bottom-recommendations="true"] .Recommendations-Main,
+html[data-zf-enabled="true"][data-zf-hide-bottom-recommendations="true"] [class*="Recommendations-Main"],
+html[data-zf-enabled="true"][data-zf-hide-bottom-recommendations="true"] .BottomRecommend,
+html[data-zf-enabled="true"][data-zf-hide-bottom-recommendations="true"] [class*="BottomRecommend"],
+html[data-zf-enabled="true"][data-zf-hide-bottom-recommendations="true"] .RelatedReadings,
+html[data-zf-enabled="true"][data-zf-hide-bottom-recommendations="true"] [data-za-detail-view-path-module="RelatedReadings"] {
+  display: none !important;
+}
+
+/* 7. 正文实体词纯文本化 */
+html[data-zf-enabled="true"][data-zf-neutralize-entity-words="true"] .RichContent-EntityWord,
+html[data-zf-enabled="true"][data-zf-neutralize-entity-words="true"] a[class*="EntityWord"] {
+  color: inherit !important;
+  background: transparent !important;
+  border-bottom: none !important;
+  text-decoration: none !important;
+  pointer-events: none !important;
+  cursor: text !important;
+}
+
+html[data-zf-enabled="true"][data-zf-neutralize-entity-words="true"] .RichContent-EntityWord svg,
+html[data-zf-enabled="true"][data-zf-neutralize-entity-words="true"] a[class*="EntityWord"] svg {
+  display: none !important;
+}
+
+/* 8. 广告、MCN 带货、盐选引流与知乎直答 */
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] .Pc-feedAd-container,
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] div[class*="Pc-feedAd"],
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] .AdblockBanner,
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] .AdvertCard,
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] .MCNLinkCard,
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] .RichText-MCNLinkCardContainer,
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] .RichText-ADLinkCardContainer,
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] .GoodsRecommendCard,
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] .ecommerce-ad-box,
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] .RelatedCommodities,
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] .Pc-Business-Card,
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] .KfeCollection-PcView-advertContainer,
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] [data-za-module*="ZhihuAnswers"],
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] .ZhihuAnswers-container,
+html[data-zf-enabled="true"][data-zf-hide-ads-and-promos="true"] [data-zf-hidden-reason="ad"] {
+  display: none !important;
+}
+
+/* 9. 角落悬浮与 App 引导 */
+html[data-zf-enabled="true"][data-zf-hide-floating-clutter="true"] .App-downloadLink,
+html[data-zf-enabled="true"][data-zf-hide-floating-clutter="true"] .OpenInAppButton,
+html[data-zf-enabled="true"][data-zf-hide-floating-clutter="true"] [class*="DownloadGuide"],
+html[data-zf-enabled="true"][data-zf-hide-floating-clutter="true"] .CornerButtons .CornerAnimayedFlex:not(:last-child),
+html[data-zf-enabled="true"][data-zf-hide-floating-clutter="true"] [class*="FeedbackButton"],
+html[data-zf-enabled="true"][data-zf-hide-floating-clutter="true"] [class*="CornerButtons"] a[href*="app"] {
+  display: none !important;
+}
+
+/* 10. 自动隐藏非主动触发的强制登录弹窗 */
+html[data-zf-enabled="true"][data-zf-dismiss-login-modal="true"][data-zf-allow-login="false"] [data-zf-login-hidden="true"],
+html[data-zf-enabled="true"][data-zf-dismiss-login-modal="true"][data-zf-allow-login="false"] .Modal-wrapper:has(.signFlowModal),
+html[data-zf-enabled="true"][data-zf-dismiss-login-modal="true"][data-zf-allow-login="false"] .Modal-wrapper:has(.SignContainer-content) {
+  display: none !important;
+}
+
+/* 11. 红点通知与消息计数 */
+html[data-zf-enabled="true"][data-zf-hide-notifications="true"] .AppHeader-notifications .Notifications-count,
+html[data-zf-enabled="true"][data-zf-hide-notifications="true"] .AppHeader-notifications .PushNotifications-count,
+html[data-zf-enabled="true"][data-zf-hide-notifications="true"] .AppHeader-notifications [class*="Badge"],
+html[data-zf-enabled="true"][data-zf-hide-notifications="true"] .AppHeader-notifications [class*="RedDot"],
+html[data-zf-enabled="true"][data-zf-hide-notifications="true"] .AppHeader-messages .Messages-count,
+html[data-zf-enabled="true"][data-zf-hide-notifications="true"] .AppHeader-messages [class*="Badge"],
+html[data-zf-enabled="true"][data-zf-hide-notifications="true"] .AppHeader-messages [class*="RedDot"] {
+  display: none !important;
+}
+
+/* 12. 可选隐藏评论区 */
+html[data-zf-enabled="true"][data-zf-hide-comments="true"] .Comments-container,
+html[data-zf-enabled="true"][data-zf-hide-comments="true"] .CommentsV2,
+html[data-zf-enabled="true"][data-zf-hide-comments="true"] [class*="CommentList"],
+html[data-zf-enabled="true"][data-zf-hide-comments="true"] .ContentItem-action:has(svg[class*="Comment"]) {
+  display: none !important;
+}
+
+/* 13. 可选隐藏赞同与互动数字 */
+html[data-zf-enabled="true"][data-zf-hide-engagement-metrics="true"] .Voters {
+  display: none !important;
+}
+
+html[data-zf-enabled="true"][data-zf-hide-engagement-metrics="true"] .VoteButton,
+html[data-zf-enabled="true"][data-zf-hide-engagement-metrics="true"] [class*="ContentItem-actions"] .Button--plain {
+  opacity: 0.25 !important;
+}
+
+/* 14. 单栏居中专注排版 */
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"][data-zf-center-reading-layout="true"] .Topstory-container,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"][data-zf-center-reading-layout="true"] .Question-main,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"][data-zf-center-reading-layout="true"] .Search-container {
+  justify-content: center !important;
+  width: auto !important;
+  max-width: calc(var(--zf-reading-width, 820px) + 32px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"][data-zf-center-reading-layout="true"] .Topstory-mainColumn,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"][data-zf-center-reading-layout="true"] .Question-mainColumn,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"][data-zf-center-reading-layout="true"] .SearchMain {
+  width: min(var(--zf-reading-width, 820px), calc(100vw - 32px)) !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  flex: 0 1 auto !important;
+  box-sizing: border-box !important;
+}
+
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"][data-zf-center-reading-layout="true"] .Question-mainColumn .ListShortcut,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"][data-zf-center-reading-layout="true"] .Question-mainColumn .QuestionAnswers-answers,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"][data-zf-center-reading-layout="true"] .Question-mainColumn .AnswerCard {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"][data-zf-center-reading-layout="true"] .Question-mainColumn .ContentItem-actions.is-fixed,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"][data-zf-center-reading-layout="true"] .Topstory-mainColumn .ContentItem-actions.is-fixed,
+html[data-zf-enabled="true"][data-zf-hide-sidebars="true"][data-zf-center-reading-layout="true"] .SearchMain .ContentItem-actions.is-fixed {
+  width: min(var(--zf-reading-width, 820px), calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  box-sizing: border-box !important;
+}
+
+html[data-zf-enabled="true"][data-zf-center-reading-layout="true"] .Post-NormalMain .Post-Header,
+html[data-zf-enabled="true"][data-zf-center-reading-layout="true"] .Post-NormalMain .Post-RichTextContainer,
+html[data-zf-enabled="true"][data-zf-center-reading-layout="true"] .Post-NormalMain .ContentItem-time,
+html[data-zf-enabled="true"][data-zf-center-reading-layout="true"] .Post-NormalMain .Post-topicsAndReviewer,
+html[data-zf-enabled="true"][data-zf-center-reading-layout="true"] .Post-NormalMain .Post-Sub {
+  width: min(var(--zf-reading-width, 820px), calc(100vw - 32px)) !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* 15. 可选低饱和灰度模式 */
+html[data-zf-enabled="true"][data-zf-grayscale-mode="true"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  backdrop-filter: grayscale(100%);
+}
+
+/* 16. 首页 / 热榜替换极简专注面板 */
+#zhihu-focus-home-panel {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  padding: 56px 20px 72px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+#zhihu-focus-home-panel[hidden] {
+  display: none !important;
+}
+
+#zhihu-focus-home-panel .zf-home-card {
+  width: 100%;
+  max-width: 640px;
+  padding: 36px 32px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#zhihu-focus-home-panel .zf-home-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+#zhihu-focus-home-panel .zf-home-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+#zhihu-focus-home-panel .zf-home-subtitle {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+#zhihu-focus-home-panel .zf-home-search-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#zhihu-focus-home-panel .zf-home-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+#zhihu-focus-home-panel .zf-home-search-input:focus {
+  border-color: #4f46e5;
+  background: #ffffff;
+}
+
+#zhihu-focus-home-panel .zf-home-search-btn {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 10px;
+  background: #3730a3;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#zhihu-focus-home-panel .zf-home-search-btn:hover {
+  background: #312e81;
+}
+
+#zhihu-focus-home-panel .zf-home-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+#zhihu-focus-home-panel .zf-home-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 13px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+#zhihu-focus-home-panel .zf-home-link:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+#zhihu-focus-home-panel .zf-home-reveal-btn {
+  background: transparent;
+  border-color: #cbd5e1;
+  color: #64748b;
+}
+
+html[data-theme="dark"] #zhihu-focus-home-panel .zf-home-card {
+  background: #18181b;
+  border-color: #27272a;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] #zhihu-focus-home-panel .zf-home-badge {
+  background: #1e1b4b;
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] #zhihu-focus-home-panel .zf-home-title {
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] #zhihu-focus-home-panel .zf-home-subtitle {
+  color: #a1a1aa;
+}
+
+html[data-theme="dark"] #zhihu-focus-home-panel .zf-home-search-input {
+  background: #09090b;
+  border-color: #3f3f46;
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] #zhihu-focus-home-panel .zf-home-link {
+  background: #27272a;
+  color: #e4e4e7;
+}
+
+html[data-theme="dark"] #zhihu-focus-home-panel .zf-home-reveal-btn {
+  background: transparent;
+  border-color: #3f3f46;
+  color: #a1a1aa;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) #zhihu-focus-home-panel .zf-home-card {
+    background: #18181b;
+    border-color: #27272a;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  html:not([data-theme="light"]) #zhihu-focus-home-panel .zf-home-badge {
+    background: #1e1b4b;
+    color: #c7d2fe;
+  }
+
+  html:not([data-theme="light"]) #zhihu-focus-home-panel .zf-home-title {
+    color: #f4f4f5;
+  }
+
+  html:not([data-theme="light"]) #zhihu-focus-home-panel .zf-home-subtitle {
+    color: #a1a1aa;
+  }
+
+  html:not([data-theme="light"]) #zhihu-focus-home-panel .zf-home-search-input {
+    background: #09090b;
+    border-color: #3f3f46;
+    color: #f4f4f5;
+  }
+
+  html:not([data-theme="light"]) #zhihu-focus-home-panel .zf-home-link {
+    background: #27272a;
+    color: #e4e4e7;
+  }
+
+  html:not([data-theme="light"]) #zhihu-focus-home-panel .zf-home-reveal-btn {
+    background: transparent;
+    border-color: #3f3f46;
+    color: #a1a1aa;
+  }
+}
